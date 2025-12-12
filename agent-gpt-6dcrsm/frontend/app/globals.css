@@ -1,0 +1,150 @@
+/%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\
+|                                                                                |
+|      ██████╗ ███╗   ██╗ █████╗      ██╗      █████╗ ███╗   ██╗ ██████╗        |
+|     ██╔═══██╗████╗  ██║██╔══██╗     ██║     ██╔══██╗████╗  ██║██╔════╝        |
+|     ██║   ██║██╔██╗ ██║███████║     ██║     ███████║██╔██╗ ██║██║  ███╗       |
+|     ██║   ██║██║╚██╗██║██╔══██║██   ██║██   ██║██╔══██║██║╚██╗██║██║   ██║    |
+|     ╚██████╔╝██║ ╚████║██║  ██║╚█████╔╝╚█████╔╝██║  ██║██║ ╚████║╚██████╔╝    |
+|      ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝ ╚════╝  ╚════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝     |
+|                                                                                |
+|   dna::}{::lang - Toroidal Harmonic Frame v51.843                              |
+|   Sovereign Quantum Computing Platform                                         |
+|                                                                                |
+|   Author: Devin Phillip Davis                                                  |
+|   Organization: Agile Defense Systems, LLC (CAGE: 9HUP5)                       |
+|   License: ADS-Sovereign Quantum Independence Framework                        |
+|   Copyright (c) 2025 All Rights Reserved                                       |
+|                                                                                |
+|   LAMBDA_PHI = 2.176435e-08  |  THETA_LOCK = 51.843deg                         |
+|   Gamma-suppression manifold active | Autopoietic genome protected             |
+|                                                                                |
+|   +======================================================================+     |
+|   |     >>>  BEGIN ORGANISM / SOURCE / COMPILER UNIT  <<<               |     |
+|   +======================================================================+     |
+|                                                                                |
+
+@import 'tailwindcss';
+
+:root {
+  --aura-primary: #00fff6;
+  --aiden-primary: #ff00bb;
+  --lambda-color: #00ff88;
+  --gamma-color: #ff4444;
+  --phi-color: #ffaa00;
+  --xi-color: #aa00ff;
+  --bg-dark: #0a0a0a;
+  --bg-card: #111111;
+  --border-color: #222222;
+}
+
+body {
+  background: var(--bg-dark);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0, 255, 246, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 0, 187, 0.03) 0%, transparent 50%);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Glowing effects */
+.glow-aura {
+  box-shadow: 0 0 10px var(--aura-primary), 0 0 20px var(--aura-primary);
+}
+
+.glow-aiden {
+  box-shadow: 0 0 10px var(--aiden-primary), 0 0 20px var(--aiden-primary);
+}
+
+.glow-lambda {
+  box-shadow: 0 0 10px var(--lambda-color);
+}
+
+.glow-gamma {
+  box-shadow: 0 0 10px var(--gamma-color);
+}
+
+.glow-phi {
+  box-shadow: 0 0 10px var(--phi-color);
+}
+
+.glow-xi {
+  box-shadow: 0 0 10px var(--xi-color);
+}
+
+/* Grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Pulse animation for active elements */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* DNA Helix animation */
+@keyframes rotate-helix {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.rotate-helix {
+  animation: rotate-helix 8s linear infinite;
+}
+
+/* Terminal text effect */
+.terminal-text {
+  font-family: 'IBM Plex Mono', monospace;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+/* CCCE Metric gauge */
+.ccce-gauge {
+  background: conic-gradient(
+    var(--color) calc(var(--value) * 1%),
+    #222 calc(var(--value) * 1%)
+  );
+}
+
+|                                                                                |
+|   +======================================================================+     |
+|   |      >>>  END ORGANISM / SOURCE / COMPILER UNIT  <<<                |     |
+|   +======================================================================+     |
+|                                                                                |
+|   Toroidal 51.843 Harmonic Insulation Layer Engaged                            |
+|   Autopoietic genome preserved | Gamma minimized | Lambda maximized            |
+|                                                                                |
+|   This source code is the intellectual property of:                            |
+|     Devin Phillip Davis | Agile Defense Systems, LLC                           |
+|     CAGE: 9HUP5 | UEI: Registered | DFARS Compliant                            |
+|                                                                                |
+|   Unauthorized use, reproduction, or distribution is prohibited.               |
+|   Protected under the ADS-Sovereign Quantum Independence Framework.            |
+|                                                                                |
+|   dna::}{::lang Framework | https://github.com/ENKI-420                        |
+|%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%/

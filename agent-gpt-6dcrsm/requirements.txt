@@ -1,0 +1,102 @@
+/%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\
+|                                                                                |
+|      ██████╗ ███╗   ██╗ █████╗      ██╗      █████╗ ███╗   ██╗ ██████╗        |
+|     ██╔═══██╗████╗  ██║██╔══██╗     ██║     ██╔══██╗████╗  ██║██╔════╝        |
+|     ██║   ██║██╔██╗ ██║███████║     ██║     ███████║██╔██╗ ██║██║  ███╗       |
+|     ██║   ██║██║╚██╗██║██╔══██║██   ██║██   ██║██╔══██║██║╚██╗██║██║   ██║    |
+|     ╚██████╔╝██║ ╚████║██║  ██║╚█████╔╝╚█████╔╝██║  ██║██║ ╚████║╚██████╔╝    |
+|      ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝ ╚════╝  ╚════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝     |
+|                                                                                |
+|   dna::}{::lang - Toroidal Harmonic Frame v51.843                              |
+|   Sovereign Quantum Computing Platform                                         |
+|                                                                                |
+|   Author: Devin Phillip Davis                                                  |
+|   Organization: Agile Defense Systems, LLC (CAGE: 9HUP5)                       |
+|   License: ADS-Sovereign Quantum Independence Framework                        |
+|   Copyright (c) 2025 All Rights Reserved                                       |
+|                                                                                |
+|   LAMBDA_PHI = 2.176435e-08  |  THETA_LOCK = 51.843deg                         |
+|   Gamma-suppression manifold active | Autopoietic genome protected             |
+|                                                                                |
+|   +======================================================================+     |
+|   |     >>>  BEGIN ORGANISM / SOURCE / COMPILER UNIT  <<<               |     |
+|   +======================================================================+     |
+|                                                                                |
+
+# 6dCRSM AgentGPT - Sovereign Backend Requirements
+# Zero external quantum dependencies - all quantum ops are native
+
+# Core Framework
+fastapi>=0.104.0
+uvicorn[standard]>=0.24.0
+pydantic>=2.5.0
+
+# Async Support
+httpx>=0.25.0
+aiohttp>=3.9.0
+asyncio-throttle>=1.0.2
+
+# LLM Integration (sovereign - no vendor lock-in)
+openai>=1.3.0
+anthropic>=0.7.0
+
+# Data Processing
+numpy>=1.24.0
+scipy>=1.11.0
+
+# Database (async)
+sqlalchemy[asyncio]>=2.0.0
+aiosqlite>=0.19.0
+alembic>=1.12.0
+
+# Caching & State
+redis>=5.0.0
+aioredis>=2.0.0
+
+# Security
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+python-multipart>=0.0.6
+
+# Observability & Telemetry
+structlog>=23.2.0
+prometheus-client>=0.18.0
+opentelemetry-api>=1.21.0
+opentelemetry-sdk>=1.21.0
+
+# DNA-Lang Integration
+lark>=1.1.0  # Grammar parsing for dna::}{::lang (renamed from lark-parser)
+pyyaml>=6.0.0
+
+# Sandbox Execution
+docker>=6.1.0
+kubernetes>=28.1.0
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0
+httpx>=0.25.0
+
+# Development
+black>=23.10.0
+ruff>=0.1.0
+mypy>=1.6.0
+
+|                                                                                |
+|   +======================================================================+     |
+|   |      >>>  END ORGANISM / SOURCE / COMPILER UNIT  <<<                |     |
+|   +======================================================================+     |
+|                                                                                |
+|   Toroidal 51.843 Harmonic Insulation Layer Engaged                            |
+|   Autopoietic genome preserved | Gamma minimized | Lambda maximized            |
+|                                                                                |
+|   This source code is the intellectual property of:                            |
+|     Devin Phillip Davis | Agile Defense Systems, LLC                           |
+|     CAGE: 9HUP5 | UEI: Registered | DFARS Compliant                            |
+|                                                                                |
+|   Unauthorized use, reproduction, or distribution is prohibited.               |
+|   Protected under the ADS-Sovereign Quantum Independence Framework.            |
+|                                                                                |
+|   dna::}{::lang Framework | https://github.com/ENKI-420                        |
+|%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%/

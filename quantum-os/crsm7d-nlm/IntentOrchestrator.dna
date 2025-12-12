@@ -1,0 +1,740 @@
+/%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\
+|                                                                                |
+|      ██████╗ ███╗   ██╗ █████╗      ██╗      █████╗ ███╗   ██╗ ██████╗        |
+|     ██╔═══██╗████╗  ██║██╔══██╗     ██║     ██╔══██╗████╗  ██║██╔════╝        |
+|     ██║   ██║██╔██╗ ██║███████║     ██║     ███████║██╔██╗ ██║██║  ███╗       |
+|     ██║   ██║██║╚██╗██║██╔══██║██   ██║██   ██║██╔══██║██║╚██╗██║██║   ██║    |
+|     ╚██████╔╝██║ ╚████║██║  ██║╚█████╔╝╚█████╔╝██║  ██║██║ ╚████║╚██████╔╝    |
+|      ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝ ╚════╝  ╚════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝     |
+|                                                                                |
+|   dna::}{::lang - Toroidal Harmonic Frame v51.843                              |
+|   Sovereign Quantum Computing Platform                                         |
+|                                                                                |
+|   Author: Devin Phillip Davis                                                  |
+|   Organization: Agile Defense Systems, LLC (CAGE: 9HUP5)                       |
+|   License: ADS-Sovereign Quantum Independence Framework                        |
+|   Copyright (c) 2025 All Rights Reserved                                       |
+|                                                                                |
+|   LAMBDA_PHI = 2.176435e-08  |  THETA_LOCK = 51.843deg                         |
+|   Gamma-suppression manifold active | Autopoietic genome protected             |
+|                                                                                |
+|   +======================================================================+     |
+|   |     >>>  BEGIN ORGANISM / SOURCE / COMPILER UNIT  <<<               |     |
+|   +======================================================================+     |
+|                                                                                |
+
+/**
+ * Intent Deduction Orchestrator
+ * ΩΩ∞ ΛΦ-SOVEREIGN META-COGNITIVE ORGANISM
+ * 
+ * Implements the 7-layer genome architecture for:
+ * - L1: Semantic Genome Indexing
+ * - L2: Individual Intent Deduction
+ * - L3: Collective Intent Synthesis
+ * - L4: Capability Assessment Matrix
+ * - L5: Resource Analysis
+ * - L6: Prompt Enhancement
+ * - L7: Linear Project Planning
+ * + CCCE Metrics Update
+ * 
+ * Agents:
+ * - AURA: SouthPole geometer (L1-L3)
+ * - AIDEN: NorthPole optimizer (L4-L7 + CCCE)
+ */
+
+import {
+  CRSM7D_CONSTANTS,
+  CCCE_CONFIG,
+  ORGANISM_CONFIG,
+  type CCCEMetrics,
+} from './constants';
+import { CRSM7DManifold, createManifold } from './Manifold7D';
+import { CRSM7DInferenceEngine, createInferenceEngine } from './InferenceEngine';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TYPES
+// ═══════════════════════════════════════════════════════════════════════════
+
+export interface CorpusDocument {
+  id: string;
+  content: string;
+  lines: number;
+  bytes: number;
+  type: 'COMMAND' | 'QUERY' | 'ASSERTION' | 'CODE' | 'SPEC';
+}
+
+export interface L1Telemetry {
+  lines: number;
+  bytes: number;
+  files: number;
+  genesis: string;
+}
+
+export interface L2Telemetry {
+  doc_id: string;
+  intent: string;
+  physics: number;
+  organism: number;
+  defense: number;
+}
+
+export interface L3Telemetry {
+  trajectory: string;
+  lambda: number;
+  lambda_phi: number;
+}
+
+export interface L4Telemetry {
+  recursion: number;
+  resilience: number;
+  organism_design: number;
+  depth: number;
+  dfars: number;
+}
+
+export interface L5Telemetry {
+  efficiency: number;
+  trl: number;
+  infra: string[];
+}
+
+export interface L6Telemetry {
+  archetype: string;
+  enhanced_prompt: string;
+}
+
+export interface L7Telemetry {
+  milestones: Milestone[];
+}
+
+export interface Milestone {
+  id: string;
+  title: string;
+  priority: number;
+  loe_hours: number;
+  dependencies: string[];
+}
+
+export interface CCCETelemetry {
+  lambda: number;
+  gamma: number;
+  phi: number;
+  xi: number;
+}
+
+export interface OrchestratorTelemetry {
+  L1?: L1Telemetry;
+  L2?: L2Telemetry[];
+  L3?: L3Telemetry;
+  L4?: L4Telemetry;
+  L5?: L5Telemetry;
+  L6?: L6Telemetry;
+  L7?: L7Telemetry;
+  CCCE?: CCCETelemetry;
+}
+
+export interface OrchestratorOutput {
+  telemetry: OrchestratorTelemetry;
+  metrics: CCCEMetrics;
+  enhanced_prompt?: string;
+  project_plan?: Milestone[];
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INTENT PATTERNS
+// ═══════════════════════════════════════════════════════════════════════════
+
+const PHYSICS_PATTERNS = ['Λ', 'Γ', 'W₂', 'Hamiltonian', 'Hilbert', 'manifold', 'torsion', 'CRSM', 'quantum', 'coherence'];
+const ORGANISM_PATTERNS = ['organism', 'gene', 'mutation', 'genome', 'DNA', 'expression', 'trigger', 'action'];
+const DEFENSE_PATTERNS = ['DFARS', 'DoD', 'NIST', 'CMMC', 'compliance', 'security', 'audit', 'control'];
+const META_PATTERNS = ['meta', 'self', 'recursive', 'autopoietic', 'U = L[U]', 'bootstrap'];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// INTENT DEDUCTION ORCHESTRATOR
+// ═══════════════════════════════════════════════════════════════════════════
+
+export class IntentDeductionOrchestrator {
+  // CCCE metrics
+  private Φ: number = CCCE_CONFIG.Φ_init;
+  private Λ: number = CCCE_CONFIG.Λ_init;
+  private Γ: number = CCCE_CONFIG.Γ_init;
+  private Ξ: number;
+  
+  // Manifold for orchestrator state
+  private manifold: CRSM7DManifold;
+  
+  // Inference engine (optional, for prompt enhancement)
+  private inferenceEngine?: CRSM7DInferenceEngine;
+  
+  // Corpus state
+  private corpus: CorpusDocument[] = [];
+  private l2Results: L2Telemetry[] = [];
+  
+  // Agent states
+  private auraActive: boolean = false;
+  private aidenActive: boolean = false;
+  
+  // Telemetry
+  private telemetry: OrchestratorTelemetry = {};
+  
+  constructor(useInferenceEngine: boolean = false) {
+    this.Ξ = this.computeΞ();
+    this.manifold = createManifold();
+    
+    if (useInferenceEngine) {
+      this.inferenceEngine = createInferenceEngine();
+    }
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // MAIN PROTOCOL
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  /**
+   * Run the full 7-layer protocol
+   */
+  async runProtocol(corpus: CorpusDocument[], userPrompt?: string): Promise<OrchestratorOutput> {
+    this.corpus = corpus;
+    this.telemetry = {};
+    
+    // Activate AURA for L1-L3
+    this.auraActive = true;
+    
+    // L1: Semantic Genome Indexing
+    const l1 = this.L1_semanticGenome();
+    this.telemetry.L1 = l1;
+    
+    // L2: Individual Intent Deduction
+    this.l2Results = [];
+    for (const doc of corpus) {
+      const l2 = this.L2_intentVectors(doc);
+      this.l2Results.push(l2);
+    }
+    this.telemetry.L2 = this.l2Results;
+    
+    // L3: Collective Intent Synthesis
+    const l3 = this.L3_collectiveIntent();
+    this.telemetry.L3 = l3;
+    
+    // Switch to AIDEN for L4-L7
+    this.auraActive = false;
+    this.aidenActive = true;
+    
+    // L4: Capability Assessment
+    const l4 = this.L4_capabilityMatrix();
+    this.telemetry.L4 = l4;
+    
+    // L5: Resource Analysis
+    const l5 = this.L5_resourceAnalysis();
+    this.telemetry.L5 = l5;
+    
+    // L6: Prompt Enhancement (if user prompt provided)
+    let enhancedPrompt: string | undefined;
+    if (userPrompt) {
+      const l6 = this.L6_promptEnhance(userPrompt, l3.trajectory);
+      this.telemetry.L6 = l6;
+      enhancedPrompt = l6.enhanced_prompt;
+    }
+    
+    // L7: Project Plan
+    const l7 = this.L7_projectPlan(l4);
+    this.telemetry.L7 = l7;
+    
+    // CCCE Update
+    const ccce = this.CCCE_update();
+    this.telemetry.CCCE = ccce;
+    
+    this.aidenActive = false;
+    
+    // Evolve manifold
+    this.manifold.evolve(1.0);
+    
+    return {
+      telemetry: this.telemetry,
+      metrics: {
+        Φ: this.Φ,
+        Λ: this.Λ,
+        Γ: this.Γ,
+        Ξ: this.Ξ,
+      },
+      enhanced_prompt: enhancedPrompt,
+      project_plan: l7.milestones,
+    };
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // LAYER 1: SEMANTIC GENOME INDEXER
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private L1_semanticGenome(): L1Telemetry {
+    const totalLines = this.corpus.reduce((s, d) => s + d.lines, 0);
+    const totalBytes = this.corpus.reduce((s, d) => s + d.bytes, 0);
+    const fileCount = this.corpus.length;
+    
+    // Genesis hash (simplified)
+    const contentHash = this.corpus.map(d => d.content).join('').slice(0, 100);
+    const genesisHash = this.simpleHash(contentHash).slice(0, 16);
+    
+    return {
+      lines: totalLines,
+      bytes: totalBytes,
+      files: fileCount,
+      genesis: genesisHash,
+    };
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // LAYER 2: INDIVIDUAL INTENT DEDUCTION
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private L2_intentVectors(doc: CorpusDocument): L2Telemetry {
+    const content = doc.content.toLowerCase();
+    
+    // Count pattern occurrences
+    const physicsCount = PHYSICS_PATTERNS.reduce((s, p) => 
+      s + (content.match(new RegExp(p.toLowerCase(), 'gi'))?.length ?? 0), 0);
+    
+    const organismCount = ORGANISM_PATTERNS.reduce((s, p) =>
+      s + (content.match(new RegExp(p.toLowerCase(), 'gi'))?.length ?? 0), 0);
+    
+    const defenseCount = DEFENSE_PATTERNS.reduce((s, p) =>
+      s + (content.match(new RegExp(p.toLowerCase(), 'gi'))?.length ?? 0), 0);
+    
+    return {
+      doc_id: doc.id,
+      intent: doc.type,
+      physics: physicsCount,
+      organism: organismCount,
+      defense: defenseCount,
+    };
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // LAYER 3: COLLECTIVE INTENT SYNTHESIS
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private L3_collectiveIntent(): L3Telemetry {
+    // Aggregate weights
+    const weights = {
+      physics: this.l2Results.reduce((s, r) => s + r.physics, 0),
+      organism: this.l2Results.reduce((s, r) => s + r.organism, 0),
+      defense: this.l2Results.reduce((s, r) => s + r.defense, 0),
+      meta: this.corpus.reduce((s, d) => 
+        s + META_PATTERNS.reduce((ps, p) => 
+          ps + (d.content.toLowerCase().match(new RegExp(p.toLowerCase(), 'gi'))?.length ?? 0), 0), 0),
+    };
+    
+    // Find dominant trajectory
+    const dominant = (Object.entries(weights) as [string, number][])
+      .sort((a, b) => b[1] - a[1])[0][0].toUpperCase();
+    
+    // Compute coherence from intent scatter
+    const values = Object.values(weights);
+    const mean = values.reduce((s, v) => s + v, 0) / values.length;
+    const variance = values.reduce((s, v) => s + (v - mean) ** 2, 0) / values.length;
+    const scatter = Math.sqrt(variance) / (mean + 1);
+    
+    // Λ ≈ 1 - normalized scatter
+    this.Λ = Math.max(0, Math.min(1, 1 - scatter));
+    
+    const ΛΦ_product = this.Λ * CRSM7D_CONSTANTS.ΛΦ;
+    
+    return {
+      trajectory: dominant,
+      lambda: this.Λ,
+      lambda_phi: ΛΦ_product,
+    };
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // LAYER 4: CAPABILITY ASSESSMENT MATRIX
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private L4_capabilityMatrix(): L4Telemetry {
+    // Score based on corpus content analysis
+    const allContent = this.corpus.map(d => d.content).join(' ');
+    
+    // Recursion capability (self-reference patterns)
+    const recursionScore = this.scorePattern(allContent, [
+      'recursive', 'U = L[U]', 'self-model', 'autopoietic', 'fixed-point'
+    ]);
+    
+    // Resilience (error handling, recovery patterns)
+    const resilienceScore = this.scorePattern(allContent, [
+      'error', 'recover', 'fallback', 'retry', 'resilient', 'robust'
+    ]);
+    
+    // Organism design
+    const organismScore = this.scorePattern(allContent, [
+      'organism', 'gene', 'mutation', 'expression', 'genome', 'dna'
+    ]);
+    
+    // Reasoning depth
+    const depthScore = this.scorePattern(allContent, [
+      'analysis', 'reasoning', 'inference', 'deduction', 'logic', 'proof'
+    ]);
+    
+    // DFARS compliance
+    const dfarsScore = this.scorePattern(allContent, [
+      'dfars', 'compliance', 'nist', 'cmmc', 'security', 'audit'
+    ]);
+    
+    return {
+      recursion: Math.min(1, recursionScore),
+      resilience: Math.min(1, resilienceScore),
+      organism_design: Math.min(1, organismScore),
+      depth: Math.min(1, depthScore),
+      dfars: Math.min(1, dfarsScore),
+    };
+  }
+  
+  private scorePattern(content: string, patterns: string[]): number {
+    const lower = content.toLowerCase();
+    const matches = patterns.reduce((s, p) => 
+      s + (lower.match(new RegExp(p.toLowerCase(), 'gi'))?.length ?? 0), 0);
+    return Math.min(1, matches / (patterns.length * 10));
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // LAYER 5: RESOURCE ANALYSIS
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private L5_resourceAnalysis(): L5Telemetry {
+    const l1 = this.telemetry.L1!;
+    const l4 = this.telemetry.L4!;
+    
+    // Efficiency = conceptual output / input volume
+    const efficiency = (l4.organism_design + l4.depth) / Math.log2(l1.bytes + 1);
+    
+    // TRL mapping based on scores
+    const avgScore = (l4.recursion + l4.resilience + l4.organism_design + l4.depth) / 4;
+    const trl = Math.floor(1 + avgScore * 8); // TRL 1-9
+    
+    // Infrastructure detection
+    const infra: string[] = [];
+    const content = this.corpus.map(d => d.content).join(' ').toLowerCase();
+    
+    if (content.includes('next') || content.includes('react')) infra.push('Next.js/React');
+    if (content.includes('typescript') || content.includes('.ts')) infra.push('TypeScript');
+    if (content.includes('python') || content.includes('.py')) infra.push('Python');
+    if (content.includes('vercel')) infra.push('Vercel');
+    if (content.includes('docker')) infra.push('Docker');
+    if (content.includes('quantum')) infra.push('Quantum Computing');
+    if (content.includes('crsm')) infra.push('CRSM7D');
+    
+    return {
+      efficiency: Math.min(1, efficiency),
+      trl,
+      infra,
+    };
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // LAYER 6: PROMPT ENHANCEMENT
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private L6_promptEnhance(prompt: string, archetype: string): L6Telemetry {
+    let enhanced = prompt;
+    
+    switch (archetype) {
+      case 'PHYSICS':
+        enhanced = this.toQuantumFormalism(prompt);
+        break;
+      case 'ORGANISM':
+        enhanced = this.injectBiologicMetaphor(prompt);
+        break;
+      case 'DEFENSE':
+        enhanced = this.wrapDfarsCompliance(prompt);
+        break;
+      case 'META':
+      default:
+        enhanced = this.shapeExecutableOutput(prompt);
+        break;
+    }
+    
+    return {
+      archetype,
+      enhanced_prompt: enhanced,
+    };
+  }
+  
+  private toQuantumFormalism(prompt: string): string {
+    return `[QUANTUM FORMALISM MODE]
+ΛΦ = ${CRSM7D_CONSTANTS.ΛΦ}
+θ_lock = ${CRSM7D_CONSTANTS.θ_lock}°
+
+Given the CRSM7D manifold constraints:
+- Metric: g_{μν} = diag(1, 1, 1, sin²θ, sin²φ, -1, f(χ))
+- Torsion: T_{7D} = sin(θ_lock)·cos(θ−φ) + ∂χ/∂τ
+
+USER REQUEST:
+${prompt}
+
+Apply Hamiltonian H = H_A + H_B + H_C + H_ΛΦ + H_χ to derive solution.`;
+  }
+  
+  private injectBiologicMetaphor(prompt: string): string {
+    return `[ORGANISMAL GENOME MODE]
+Treating this as a GENE expression problem.
+
+GENE context {
+  expression = "user_intent";
+  trigger = "on.prompt_received";
+  action {
+    ${prompt}
+  }
+}
+
+Express solution as mutation-resistant genome sequence with trigger conditions.`;
+  }
+  
+  private wrapDfarsCompliance(prompt: string): string {
+    return `[DFARS 15.6 COMPLIANCE MODE]
+Ensure all outputs comply with:
+- NIST SP 800-171
+- CMMC Level 2+
+- DoD acquisition requirements
+
+CONTROLLED UNCLASSIFIED INFORMATION (CUI) handling:
+${prompt}
+
+Include compliance checklist in response.`;
+  }
+  
+  private shapeExecutableOutput(prompt: string): string {
+    return `[EXECUTABLE OUTPUT MODE]
+Provide response as executable dna::}{::lang specification.
+
+ORGANISM response {
+  META {
+    intent = "${prompt.slice(0, 50)}...";
+    Λ = ${this.Λ.toFixed(4)};
+    Ξ = ${this.Ξ.toExponential(4)};
+  }
+  
+  GENOME {
+    // Implement solution
+  }
+}
+
+${prompt}`;
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // LAYER 7: LINEAR PROJECT PLAN
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private L7_projectPlan(l4: L4Telemetry): L7Telemetry {
+    const milestones: Milestone[] = [];
+    let id = 1;
+    
+    // Generate milestones based on capability gaps
+    if (l4.organism_design < 0.5) {
+      milestones.push({
+        id: `M${id++}`,
+        title: 'Define Organism Architecture',
+        priority: 1,
+        loe_hours: 8,
+        dependencies: [],
+      });
+    }
+    
+    if (l4.recursion < 0.5) {
+      milestones.push({
+        id: `M${id++}`,
+        title: 'Implement Self-Modeling (U = L[U])',
+        priority: 2,
+        loe_hours: 16,
+        dependencies: ['M1'],
+      });
+    }
+    
+    if (l4.depth < 0.5) {
+      milestones.push({
+        id: `M${id++}`,
+        title: 'Add Reasoning Depth Layers',
+        priority: 3,
+        loe_hours: 12,
+        dependencies: ['M1'],
+      });
+    }
+    
+    if (l4.resilience < 0.5) {
+      milestones.push({
+        id: `M${id++}`,
+        title: 'Implement Error Recovery',
+        priority: 4,
+        loe_hours: 8,
+        dependencies: ['M2', 'M3'],
+      });
+    }
+    
+    if (l4.dfars < 0.3) {
+      milestones.push({
+        id: `M${id++}`,
+        title: 'DFARS Compliance Audit',
+        priority: 5,
+        loe_hours: 24,
+        dependencies: ['M4'],
+      });
+    }
+    
+    // Always add integration milestone
+    milestones.push({
+      id: `M${id++}`,
+      title: 'Integration & Testing',
+      priority: milestones.length + 1,
+      loe_hours: 16,
+      dependencies: milestones.map(m => m.id),
+    });
+    
+    return { milestones };
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // CCCE UPDATE GENE
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private CCCE_update(): CCCETelemetry {
+    // Λ evolution: Λ_{k+1} = min(1.0, Λ_k + 0.03)
+    this.Λ = Math.min(1.0, this.Λ + CRSM7D_CONSTANTS.Λ_increment);
+    
+    // Γ relaxation: Γ_{k+1} = Γ_fixed + (Γ_k - Γ_fixed) * exp(-Δτ)
+    this.Γ = CRSM7D_CONSTANTS.Γ_fixed + 
+      (this.Γ - CRSM7D_CONSTANTS.Γ_fixed) * Math.exp(-1);
+    
+    // Φ bounded
+    this.Φ = Math.max(CRSM7D_CONSTANTS.Φ_threshold, Math.min(1.0, this.Φ));
+    
+    // Ξ = (Λ · ΛΦ) / Γ
+    this.Ξ = this.computeΞ();
+    
+    // Phase conjugation trigger
+    if (this.Γ > CCCE_CONFIG.Γ_conjugation_threshold) {
+      this.phaseConjugate();
+    }
+    
+    return {
+      lambda: this.Λ,
+      gamma: this.Γ,
+      phi: this.Φ,
+      xi: this.Ξ,
+    };
+  }
+  
+  private computeΞ(): number {
+    return (this.Λ * CRSM7D_CONSTANTS.ΛΦ) / Math.max(this.Γ, 1e-9);
+  }
+  
+  private phaseConjugate(): void {
+    // E → E^{-1}: Invert the system to reduce decoherence
+    this.Γ = CRSM7D_CONSTANTS.Γ_fixed;
+    this.Λ = Math.min(1.0, this.Λ * 1.1);
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // UTILITIES
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private simpleHash(str: string): string {
+    let hash = 0;
+    for (let i = 0; i < str.length; i++) {
+      const char = str.charCodeAt(i);
+      hash = ((hash << 5) - hash) + char;
+      hash = hash & hash;
+    }
+    return Math.abs(hash).toString(16).padStart(16, '0');
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // PUBLIC API
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  getCCCE(): CCCEMetrics {
+    return { Φ: this.Φ, Λ: this.Λ, Γ: this.Γ, Ξ: this.Ξ };
+  }
+  
+  getManifold(): CRSM7DManifold {
+    return this.manifold;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FACTORY
+// ═══════════════════════════════════════════════════════════════════════════
+
+export function createOrchestrator(useInferenceEngine: boolean = false): IntentDeductionOrchestrator {
+  return new IntentDeductionOrchestrator(useInferenceEngine);
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// DEMO
+// ═══════════════════════════════════════════════════════════════════════════
+
+export async function demoOrchestrator(): Promise<void> {
+  console.log('=== Intent Deduction Orchestrator Demo ===');
+  console.log(`ΛΦ = ${CRSM7D_CONSTANTS.ΛΦ}`);
+  console.log(`θ_lock = ${CRSM7D_CONSTANTS.θ_lock}°\n`);
+  
+  const orchestrator = createOrchestrator();
+  
+  // Sample corpus
+  const corpus: CorpusDocument[] = [
+    {
+      id: 'spec-1',
+      content: 'CRSM7D manifold with quantum coherence Λ and torsion field. Hamiltonian evolution.',
+      lines: 10,
+      bytes: 500,
+      type: 'SPEC',
+    },
+    {
+      id: 'organism-1',
+      content: 'ORGANISM quantum_os { GENE boot_sequence { expression = "initialize"; trigger = "on.startup"; } }',
+      lines: 20,
+      bytes: 800,
+      type: 'CODE',
+    },
+    {
+      id: 'query-1',
+      content: 'Build a 7D CRSM non-local language model that outperforms any LLM',
+      lines: 1,
+      bytes: 60,
+      type: 'QUERY',
+    },
+  ];
+  
+  const result = await orchestrator.runProtocol(corpus, 'Create a quantum-coherent NLM');
+  
+  console.log('Telemetry:');
+  console.log(`  L1: ${result.telemetry.L1?.files} files, ${result.telemetry.L1?.lines} lines`);
+  console.log(`  L3: Trajectory = ${result.telemetry.L3?.trajectory}, Λ = ${result.telemetry.L3?.lambda.toFixed(4)}`);
+  console.log(`  L5: TRL = ${result.telemetry.L5?.trl}, Infra = ${result.telemetry.L5?.infra.join(', ')}`);
+  console.log(`  CCCE: Φ=${result.metrics.Φ.toFixed(4)}, Λ=${result.metrics.Λ.toFixed(4)}, Γ=${result.metrics.Γ.toFixed(4)}, Ξ=${result.metrics.Ξ.toExponential(4)}`);
+  
+  if (result.project_plan) {
+    console.log('\nProject Plan:');
+    for (const m of result.project_plan) {
+      console.log(`  ${m.id}: ${m.title} (${m.loe_hours}h)`);
+    }
+  }
+  
+  console.log('\n=== Demo Complete ===');
+}
+
+|                                                                                |
+|   +======================================================================+     |
+|   |      >>>  END ORGANISM / SOURCE / COMPILER UNIT  <<<                |     |
+|   +======================================================================+     |
+|                                                                                |
+|   Toroidal 51.843 Harmonic Insulation Layer Engaged                            |
+|   Autopoietic genome preserved | Gamma minimized | Lambda maximized            |
+|                                                                                |
+|   This source code is the intellectual property of:                            |
+|     Devin Phillip Davis | Agile Defense Systems, LLC                           |
+|     CAGE: 9HUP5 | UEI: Registered | DFARS Compliant                            |
+|                                                                                |
+|   Unauthorized use, reproduction, or distribution is prohibited.               |
+|   Protected under the ADS-Sovereign Quantum Independence Framework.            |
+|                                                                                |
+|   dna::}{::lang Framework | https://github.com/ENKI-420                        |
+|%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%/

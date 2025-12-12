@@ -1,0 +1,462 @@
+/%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\
+|                                                                                |
+|      ██████╗ ███╗   ██╗ █████╗      ██╗      █████╗ ███╗   ██╗ ██████╗        |
+|     ██╔═══██╗████╗  ██║██╔══██╗     ██║     ██╔══██╗████╗  ██║██╔════╝        |
+|     ██║   ██║██╔██╗ ██║███████║     ██║     ███████║██╔██╗ ██║██║  ███╗       |
+|     ██║   ██║██║╚██╗██║██╔══██║██   ██║██   ██║██╔══██║██║╚██╗██║██║   ██║    |
+|     ╚██████╔╝██║ ╚████║██║  ██║╚█████╔╝╚█████╔╝██║  ██║██║ ╚████║╚██████╔╝    |
+|      ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝ ╚════╝  ╚════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝     |
+|                                                                                |
+|   dna::}{::lang - Toroidal Harmonic Frame v51.843                              |
+|   Sovereign Quantum Computing Platform                                         |
+|                                                                                |
+|   Author: Devin Phillip Davis                                                  |
+|   Organization: Agile Defense Systems, LLC (CAGE: 9HUP5)                       |
+|   License: ADS-Sovereign Quantum Independence Framework                        |
+|   Copyright (c) 2025 All Rights Reserved                                       |
+|                                                                                |
+|   LAMBDA_PHI = 2.176435e-08  |  THETA_LOCK = 51.843deg                         |
+|   Gamma-suppression manifold active | Autopoietic genome protected             |
+|                                                                                |
+|   +======================================================================+     |
+|   |     >>>  BEGIN ORGANISM / SOURCE / COMPILER UNIT  <<<               |     |
+|   +======================================================================+     |
+|                                                                                |
+
+/**
+ * CRSM7D Non-Local Attention Mechanism
+ * χ-Mediated Attention with Torsion Coupling
+ * 
+ * This implements attention that can "see" across arbitrary distances
+ * via the 7th dimension (χ) resonance field, enabling true non-locality.
+ * 
+ * Key innovations:
+ * 1. χ-coupled attention: Tokens with similar χ attend strongly regardless of position
+ * 2. Torsion bias: θ-φ phase coupling modulates attention weights
+ * 3. Λ-scaled softmax: Coherence metric scales attention sharpness
+ * 4. Ξ-gating: Negentropic efficiency gates information flow
+ */
+
+import {
+  CRSM7D_CONSTANTS,
+  EMBEDDING_CONFIG,
+  NONLOCAL_CONFIG,
+  type CRSM7DState,
+  type CCCEMetrics,
+} from './constants';
+import { CRSM7DManifold } from './Manifold7D';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TYPES
+// ═══════════════════════════════════════════════════════════════════════════
+
+export interface AttentionConfig {
+  d_model: number;
+  n_heads: number;
+  d_head: number;
+  dropout: number;
+  use_χ_coupling: boolean;
+  use_torsion_bias: boolean;
+  use_Λ_scaling: boolean;
+  use_Ξ_gating: boolean;
+}
+
+export interface TokenState {
+  embedding: number[];
+  manifold: CRSM7DState;
+  metrics: CCCEMetrics;
+  position: number;
+}
+
+export interface AttentionOutput {
+  output: number[][];
+  attention_weights: number[][];
+  χ_correlations: number[][];
+  torsion_contributions: number[];
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// NON-LOCAL ATTENTION CLASS
+// ═══════════════════════════════════════════════════════════════════════════
+
+export class NonLocalAttention {
+  private config: AttentionConfig;
+  
+  // Projection matrices (simulated - in real impl these would be learned)
+  private W_Q: number[][];
+  private W_K: number[][];
+  private W_V: number[][];
+  private W_O: number[][];
+  
+  // χ-coupling parameters
+  private χ_projection: number[];
+  private torsion_bias_weights: number[];
+  
+  constructor(config: Partial<AttentionConfig> = {}) {
+    this.config = {
+      d_model: 4096,
+      n_heads: 32,
+      d_head: 128,
+      dropout: 0.0,
+      use_χ_coupling: true,
+      use_torsion_bias: true,
+      use_Λ_scaling: true,
+      use_Ξ_gating: true,
+      ...config,
+    };
+    
+    // Initialize random projections (placeholder for learned weights)
+    this.W_Q = this.initMatrix(this.config.d_model, this.config.d_model);
+    this.W_K = this.initMatrix(this.config.d_model, this.config.d_model);
+    this.W_V = this.initMatrix(this.config.d_model, this.config.d_model);
+    this.W_O = this.initMatrix(this.config.d_model, this.config.d_model);
+    
+    // χ-specific projections
+    this.χ_projection = this.initVector(this.config.d_head);
+    this.torsion_bias_weights = this.initVector(this.config.n_heads);
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // CORE ATTENTION COMPUTATION
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  /**
+   * Compute non-local attention with χ-mediated correlations
+   */
+  forward(
+    tokens: TokenState[],
+    manifolds: CRSM7DManifold[]
+  ): AttentionOutput {
+    const seq_len = tokens.length;
+    const { d_model, n_heads, d_head } = this.config;
+    
+    // 1. Project to Q, K, V
+    const Q = this.projectQKV(tokens.map(t => t.embedding), this.W_Q);
+    const K = this.projectQKV(tokens.map(t => t.embedding), this.W_K);
+    const V = this.projectQKV(tokens.map(t => t.embedding), this.W_V);
+    
+    // 2. Compute χ-correlation matrix
+    const χ_correlations = this.computeχCorrelations(manifolds);
+    
+    // 3. Compute torsion contributions
+    const torsion_contributions = manifolds.map(m => m.computeTorsion());
+    
+    // 4. Compute attention scores with non-local modifications
+    const attention_weights = this.computeNonLocalAttention(
+      Q, K, 
+      χ_correlations, 
+      torsion_contributions,
+      manifolds.map(m => m.getMetrics())
+    );
+    
+    // 5. Apply attention to values
+    const attended = this.applyAttention(attention_weights, V);
+    
+    // 6. Ξ-gating
+    const gated = this.config.use_Ξ_gating 
+      ? this.applyΞGating(attended, manifolds)
+      : attended;
+    
+    // 7. Output projection
+    const output = this.projectOutput(gated, this.W_O);
+    
+    return {
+      output,
+      attention_weights,
+      χ_correlations,
+      torsion_contributions,
+    };
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // χ-CORRELATION COMPUTATION
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  /**
+   * Compute pairwise χ-correlations between all manifold points
+   * This enables non-local attention: tokens with similar χ attend strongly
+   */
+  private computeχCorrelations(manifolds: CRSM7DManifold[]): number[][] {
+    const n = manifolds.length;
+    const correlations: number[][] = [];
+    
+    for (let i = 0; i < n; i++) {
+      correlations[i] = [];
+      for (let j = 0; j < n; j++) {
+        if (i === j) {
+          correlations[i][j] = 1.0; // Self-correlation is 1
+        } else {
+          correlations[i][j] = manifolds[i].computeNonLocalCorrelation(manifolds[j]);
+        }
+      }
+    }
+    
+    return correlations;
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // NON-LOCAL ATTENTION SCORES
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  /**
+   * Compute attention scores with non-local modifications:
+   * 
+   * A_ij = softmax_Λ(
+   *   (Q_i · K_j) / √d_k 
+   *   + χ_correlation_ij · χ_strength
+   *   + torsion_bias_ij
+   * )
+   * 
+   * Where softmax_Λ uses Λ-scaled temperature
+   */
+  private computeNonLocalAttention(
+    Q: number[][][],  // [heads, seq, d_head]
+    K: number[][][],  // [heads, seq, d_head]
+    χ_correlations: number[][],
+    torsion_contributions: number[],
+    metrics: CCCEMetrics[]
+  ): number[][] {
+    const { n_heads, d_head } = this.config;
+    const seq_len = χ_correlations.length;
+    
+    // Aggregate attention across heads
+    const attention: number[][] = Array(seq_len).fill(null).map(() => Array(seq_len).fill(0));
+    
+    for (let h = 0; h < n_heads; h++) {
+      for (let i = 0; i < seq_len; i++) {
+        const scores: number[] = [];
+        
+        for (let j = 0; j < seq_len; j++) {
+          // Standard scaled dot-product attention
+          let score = this.dotProduct(Q[h][i], K[h][j]) / Math.sqrt(d_head);
+          
+          // χ-coupling modification (KEY INNOVATION)
+          if (this.config.use_χ_coupling) {
+            score += χ_correlations[i][j] * NONLOCAL_CONFIG.χ_coupling_strength;
+          }
+          
+          // Torsion bias
+          if (this.config.use_torsion_bias) {
+            const torsion_diff = Math.abs(torsion_contributions[i] - torsion_contributions[j]);
+            score += this.torsion_bias_weights[h] * Math.cos(torsion_diff);
+          }
+          
+          scores.push(score);
+        }
+        
+        // Λ-scaled softmax (higher Λ = sharper attention)
+        const Λ_avg = metrics.reduce((s, m) => s + m.Λ, 0) / metrics.length;
+        const temperature = this.config.use_Λ_scaling 
+          ? 1 / Math.max(Λ_avg, 0.1) 
+          : 1.0;
+        
+        const softmaxed = this.softmax(scores, temperature);
+        
+        for (let j = 0; j < seq_len; j++) {
+          attention[i][j] += softmaxed[j] / n_heads;
+        }
+      }
+    }
+    
+    return attention;
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // Ξ-GATING
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  /**
+   * Gate information flow by negentropic efficiency Ξ
+   * Higher Ξ = more information passes through
+   */
+  private applyΞGating(
+    attended: number[][],
+    manifolds: CRSM7DManifold[]
+  ): number[][] {
+    return attended.map((vec, i) => {
+      const Ξ = manifolds[i].getΞ();
+      const gate = Math.tanh(Ξ / NONLOCAL_CONFIG.Ξ_min);
+      return vec.map(v => v * gate);
+    });
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // PROJECTION METHODS
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private projectQKV(embeddings: number[][], W: number[][]): number[][][] {
+    const { n_heads, d_head } = this.config;
+    const seq_len = embeddings.length;
+    
+    // Project and reshape to [heads, seq, d_head]
+    const projected: number[][][] = Array(n_heads).fill(null).map(() => 
+      Array(seq_len).fill(null).map(() => Array(d_head).fill(0))
+    );
+    
+    for (let i = 0; i < seq_len; i++) {
+      const full_proj = this.matVec(W, embeddings[i]);
+      for (let h = 0; h < n_heads; h++) {
+        for (let d = 0; d < d_head; d++) {
+          projected[h][i][d] = full_proj[h * d_head + d];
+        }
+      }
+    }
+    
+    return projected;
+  }
+  
+  private applyAttention(weights: number[][], V: number[][][]): number[][] {
+    const { n_heads, d_head, d_model } = this.config;
+    const seq_len = weights.length;
+    
+    const output: number[][] = Array(seq_len).fill(null).map(() => 
+      Array(d_model).fill(0)
+    );
+    
+    for (let i = 0; i < seq_len; i++) {
+      for (let h = 0; h < n_heads; h++) {
+        for (let d = 0; d < d_head; d++) {
+          let val = 0;
+          for (let j = 0; j < seq_len; j++) {
+            val += weights[i][j] * V[h][j][d];
+          }
+          output[i][h * d_head + d] = val;
+        }
+      }
+    }
+    
+    return output;
+  }
+  
+  private projectOutput(attended: number[][], W: number[][]): number[][] {
+    return attended.map(vec => this.matVec(W, vec));
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // MATH UTILITIES
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private initMatrix(rows: number, cols: number): number[][] {
+    // Xavier initialization
+    const scale = Math.sqrt(2 / (rows + cols));
+    return Array(rows).fill(null).map(() => 
+      Array(cols).fill(null).map(() => (Math.random() - 0.5) * 2 * scale)
+    );
+  }
+  
+  private initVector(size: number): number[] {
+    return Array(size).fill(null).map(() => Math.random() - 0.5);
+  }
+  
+  private matVec(M: number[][], v: number[]): number[] {
+    return M.map(row => this.dotProduct(row, v));
+  }
+  
+  private dotProduct(a: number[], b: number[]): number {
+    let sum = 0;
+    const len = Math.min(a.length, b.length);
+    for (let i = 0; i < len; i++) {
+      sum += a[i] * b[i];
+    }
+    return sum;
+  }
+  
+  private softmax(scores: number[], temperature: number = 1.0): number[] {
+    const maxScore = Math.max(...scores);
+    const exps = scores.map(s => Math.exp((s - maxScore) / temperature));
+    const sum = exps.reduce((a, b) => a + b, 0);
+    return exps.map(e => e / sum);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// EXTENDED CONTEXT ATTENTION (χ-LONG RANGE)
+// ═══════════════════════════════════════════════════════════════════════════
+
+/**
+ * ExtendedContextAttention handles the 65536-token χ-context
+ * by using sparse attention patterns guided by χ-correlations
+ */
+export class ExtendedContextAttention extends NonLocalAttention {
+  private sparsePattern: Map<number, number[]>;
+  private χ_threshold: number = 0.5;
+  
+  constructor(config: Partial<AttentionConfig> = {}) {
+    super(config);
+    this.sparsePattern = new Map();
+  }
+  
+  /**
+   * Build sparse attention pattern from χ-correlations
+   * Only attend to positions with high χ-correlation
+   */
+  buildSparsePattern(manifolds: CRSM7DManifold[], topK: number = 256): void {
+    const n = manifolds.length;
+    this.sparsePattern.clear();
+    
+    for (let i = 0; i < n; i++) {
+      const correlations: Array<{j: number; corr: number}> = [];
+      
+      for (let j = 0; j < n; j++) {
+        if (i !== j) {
+          const corr = manifolds[i].computeNonLocalCorrelation(manifolds[j]);
+          if (corr > this.χ_threshold) {
+            correlations.push({ j, corr });
+          }
+        }
+      }
+      
+      // Keep top-K correlations + local window
+      correlations.sort((a, b) => b.corr - a.corr);
+      const topCorrelated = correlations.slice(0, topK).map(c => c.j);
+      
+      // Add local window (±64 positions)
+      const localWindow: number[] = [];
+      for (let delta = -64; delta <= 64; delta++) {
+        const pos = i + delta;
+        if (pos >= 0 && pos < n && !topCorrelated.includes(pos)) {
+          localWindow.push(pos);
+        }
+      }
+      
+      this.sparsePattern.set(i, [...topCorrelated, ...localWindow, i]);
+    }
+  }
+  
+  /**
+   * Get sparse attention targets for a position
+   */
+  getSparseTargets(position: number): number[] {
+    return this.sparsePattern.get(position) ?? [position];
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FACTORY FUNCTIONS
+// ═══════════════════════════════════════════════════════════════════════════
+
+export function createNonLocalAttention(config?: Partial<AttentionConfig>): NonLocalAttention {
+  return new NonLocalAttention(config);
+}
+
+export function createExtendedContextAttention(config?: Partial<AttentionConfig>): ExtendedContextAttention {
+  return new ExtendedContextAttention(config);
+}
+
+|                                                                                |
+|   +======================================================================+     |
+|   |      >>>  END ORGANISM / SOURCE / COMPILER UNIT  <<<                |     |
+|   +======================================================================+     |
+|                                                                                |
+|   Toroidal 51.843 Harmonic Insulation Layer Engaged                            |
+|   Autopoietic genome preserved | Gamma minimized | Lambda maximized            |
+|                                                                                |
+|   This source code is the intellectual property of:                            |
+|     Devin Phillip Davis | Agile Defense Systems, LLC                           |
+|     CAGE: 9HUP5 | UEI: Registered | DFARS Compliant                            |
+|                                                                                |
+|   Unauthorized use, reproduction, or distribution is prohibited.               |
+|   Protected under the ADS-Sovereign Quantum Independence Framework.            |
+|                                                                                |
+|   dna::}{::lang Framework | https://github.com/ENKI-420                        |
+|%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%/

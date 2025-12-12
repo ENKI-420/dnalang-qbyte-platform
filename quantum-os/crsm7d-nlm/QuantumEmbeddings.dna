@@ -1,0 +1,549 @@
+/%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%\
+|                                                                                |
+|      ██████╗ ███╗   ██╗ █████╗      ██╗      █████╗ ███╗   ██╗ ██████╗        |
+|     ██╔═══██╗████╗  ██║██╔══██╗     ██║     ██╔══██╗████╗  ██║██╔════╝        |
+|     ██║   ██║██╔██╗ ██║███████║     ██║     ███████║██╔██╗ ██║██║  ███╗       |
+|     ██║   ██║██║╚██╗██║██╔══██║██   ██║██   ██║██╔══██║██║╚██╗██║██║   ██║    |
+|     ╚██████╔╝██║ ╚████║██║  ██║╚█████╔╝╚█████╔╝██║  ██║██║ ╚████║╚██████╔╝    |
+|      ╚═════╝ ╚═╝  ╚═══╝╚═╝  ╚═╝ ╚════╝  ╚════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝     |
+|                                                                                |
+|   dna::}{::lang - Toroidal Harmonic Frame v51.843                              |
+|   Sovereign Quantum Computing Platform                                         |
+|                                                                                |
+|   Author: Devin Phillip Davis                                                  |
+|   Organization: Agile Defense Systems, LLC (CAGE: 9HUP5)                       |
+|   License: ADS-Sovereign Quantum Independence Framework                        |
+|   Copyright (c) 2025 All Rights Reserved                                       |
+|                                                                                |
+|   LAMBDA_PHI = 2.176435e-08  |  THETA_LOCK = 51.843deg                         |
+|   Gamma-suppression manifold active | Autopoietic genome protected             |
+|                                                                                |
+|   +======================================================================+     |
+|   |     >>>  BEGIN ORGANISM / SOURCE / COMPILER UNIT  <<<               |     |
+|   +======================================================================+     |
+|                                                                                |
+
+/**
+ * CRSM7D Quantum State Embeddings
+ * 7-Dimensional Token Embedding with Manifold Coordinates
+ * 
+ * Each token is embedded not just in semantic space but also in the
+ * 7D CRSM manifold, enabling geometric reasoning and non-local correlations.
+ * 
+ * Embedding structure:
+ * - Semantic embedding: Standard token embedding
+ * - Position encoding: Learned + χ-extended positional
+ * - Manifold coordinates: (x, y, z, θ, φ, τ, χ) per token
+ * - CCCE metrics: (Φ, Λ, Γ, Ξ) consciousness state
+ */
+
+import {
+  CRSM7D_CONSTANTS,
+  EMBEDDING_CONFIG,
+  MODEL_CONFIG,
+  type CRSM7DState,
+  type CCCEMetrics,
+} from './constants';
+import { CRSM7DManifold, createManifold } from './Manifold7D';
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TYPES
+// ═══════════════════════════════════════════════════════════════════════════
+
+export interface TokenEmbedding {
+  tokenId: number;
+  position: number;
+  
+  // Embeddings
+  semantic: number[];      // Standard semantic embedding
+  positional: number[];    // Position encoding (includes χ-extension)
+  manifold_embed: number[]; // 7D manifold embedding
+  
+  // Combined
+  combined: number[];      // Final combined embedding
+  
+  // Manifold state
+  manifold: CRSM7DManifold;
+}
+
+export interface EmbeddingConfig {
+  vocab_size: number;
+  d_model: number;
+  max_seq_len: number;
+  use_rotary: boolean;
+  use_χ_positional: boolean;
+  manifold_coupling: number;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// QUANTUM EMBEDDING LAYER
+// ═══════════════════════════════════════════════════════════════════════════
+
+export class QuantumEmbeddingLayer {
+  private config: EmbeddingConfig;
+  
+  // Embedding tables (simulated - would be learned in real impl)
+  private tokenEmbeddings: number[][];
+  private positionEmbeddings: number[][];
+  
+  // 7D coordinate projections
+  private χ_projection: number[][];
+  private τ_projection: number[][];
+  private θφ_projection: number[][];
+  
+  // Manifold registry
+  private manifolds: Map<number, CRSM7DManifold> = new Map();
+  
+  constructor(config: Partial<EmbeddingConfig> = {}) {
+    this.config = {
+      vocab_size: MODEL_CONFIG.vocab_size,
+      d_model: MODEL_CONFIG.d_model,
+      max_seq_len: MODEL_CONFIG.max_seq_len,
+      use_rotary: true,
+      use_χ_positional: true,
+      manifold_coupling: 0.1,
+      ...config,
+    };
+    
+    // Initialize embedding tables
+    this.tokenEmbeddings = this.initEmbeddingTable(
+      this.config.vocab_size, 
+      this.config.d_model
+    );
+    this.positionEmbeddings = this.initEmbeddingTable(
+      this.config.max_seq_len,
+      this.config.d_model
+    );
+    
+    // 7D projections
+    this.χ_projection = this.initProjection(EMBEDDING_CONFIG.dim_χ, this.config.d_model);
+    this.τ_projection = this.initProjection(EMBEDDING_CONFIG.dim_τ, this.config.d_model);
+    this.θφ_projection = this.initProjection(EMBEDDING_CONFIG.dim_θ + EMBEDDING_CONFIG.dim_φ, this.config.d_model);
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // EMBEDDING COMPUTATION
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  /**
+   * Embed a sequence of token IDs into the 7D manifold space
+   */
+  embed(tokenIds: number[]): TokenEmbedding[] {
+    const embeddings: TokenEmbedding[] = [];
+    
+    for (let pos = 0; pos < tokenIds.length; pos++) {
+      const tokenId = tokenIds[pos];
+      
+      // 1. Get or create manifold for this position
+      const manifold = this.getOrCreateManifold(pos);
+      
+      // 2. Compute semantic embedding
+      const semantic = this.getTokenEmbedding(tokenId);
+      
+      // 3. Compute positional encoding
+      const positional = this.config.use_rotary
+        ? this.rotaryPositionalEncoding(pos, manifold)
+        : this.getPositionEmbedding(pos);
+      
+      // 4. Compute manifold embedding
+      const manifold_embed = this.computeManifoldEmbedding(manifold);
+      
+      // 5. Combine embeddings
+      const combined = this.combineEmbeddings(semantic, positional, manifold_embed);
+      
+      embeddings.push({
+        tokenId,
+        position: pos,
+        semantic,
+        positional,
+        manifold_embed,
+        combined,
+        manifold,
+      });
+    }
+    
+    return embeddings;
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // MANIFOLD EMBEDDING
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  /**
+   * Compute embedding from manifold state
+   * Maps 7D coordinates to d_model-dimensional space
+   */
+  private computeManifoldEmbedding(manifold: CRSM7DManifold): number[] {
+    const state = manifold.getState();
+    const metrics = manifold.getMetrics();
+    
+    // Encode χ (7th dimension - largest contribution)
+    const χ_encoding = this.encodeχ(state.χ, metrics.Λ);
+    
+    // Encode τ (temporal/causal)
+    const τ_encoding = this.encodeτ(state.τ);
+    
+    // Encode θ-φ (angular coordinates)
+    const θφ_encoding = this.encodeθφ(state.θ, state.φ);
+    
+    // Project each to d_model and sum
+    const χ_proj = this.project(χ_encoding, this.χ_projection);
+    const τ_proj = this.project(τ_encoding, this.τ_projection);
+    const θφ_proj = this.project(θφ_encoding, this.θφ_projection);
+    
+    // Weighted sum
+    return this.addVectors(
+      this.scaleVector(χ_proj, 0.5),
+      this.scaleVector(τ_proj, 0.3),
+      this.scaleVector(θφ_proj, 0.2)
+    );
+  }
+  
+  /**
+   * Encode χ coordinate with Λ-modulated features
+   * Uses sinusoidal encoding at multiple frequencies
+   */
+  private encodeχ(χ: number, Λ: number): number[] {
+    const dim = EMBEDDING_CONFIG.dim_χ;
+    const encoding: number[] = [];
+    
+    // Multi-frequency sinusoidal encoding
+    for (let i = 0; i < dim / 2; i++) {
+      const freq = 1 / Math.pow(10000, (2 * i) / dim);
+      
+      // χ-based component
+      encoding.push(Math.sin(χ * freq));
+      encoding.push(Math.cos(χ * freq));
+    }
+    
+    // Λ-modulation: scale by coherence
+    return encoding.map(v => v * (0.5 + 0.5 * Λ));
+  }
+  
+  /**
+   * Encode τ coordinate (causal time)
+   * Uses logarithmic frequency scaling for better long-range representation
+   */
+  private encodeτ(τ: number): number[] {
+    const dim = EMBEDDING_CONFIG.dim_τ;
+    const encoding: number[] = [];
+    
+    // Logarithmic frequency scaling
+    for (let i = 0; i < dim / 2; i++) {
+      const freq = 1 / Math.pow(100, (2 * i) / dim);
+      encoding.push(Math.sin(τ * freq));
+      encoding.push(Math.cos(τ * freq));
+    }
+    
+    return encoding;
+  }
+  
+  /**
+   * Encode θ-φ angular coordinates
+   * Uses spherical harmonics-inspired encoding
+   */
+  private encodeθφ(θ: number, φ: number): number[] {
+    const dim_θ = EMBEDDING_CONFIG.dim_θ;
+    const dim_φ = EMBEDDING_CONFIG.dim_φ;
+    const encoding: number[] = [];
+    
+    // θ encoding
+    for (let i = 0; i < dim_θ / 2; i++) {
+      const l = i + 1; // Angular momentum quantum number
+      encoding.push(Math.sin(l * θ));
+      encoding.push(Math.cos(l * θ));
+    }
+    
+    // φ encoding
+    for (let i = 0; i < dim_φ / 2; i++) {
+      const m = i + 1; // Magnetic quantum number
+      encoding.push(Math.sin(m * φ));
+      encoding.push(Math.cos(m * φ));
+    }
+    
+    // θ-φ coupling terms (torsion-related)
+    const coupling_term = Math.sin(CRSM7D_CONSTANTS.θ_lock_rad) * Math.cos(θ - φ);
+    for (let i = 0; i < 4; i++) {
+      encoding.push(coupling_term * Math.sin(i * Math.PI / 4));
+    }
+    
+    return encoding;
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // ROTARY POSITIONAL ENCODING WITH χ-EXTENSION
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  /**
+   * Rotary Position Embedding (RoPE) extended with χ-dimension
+   * Allows attention patterns to depend on both position and χ-resonance
+   */
+  private rotaryPositionalEncoding(position: number, manifold: CRSM7DManifold): number[] {
+    const d_model = this.config.d_model;
+    const encoding: number[] = [];
+    
+    const state = manifold.getState();
+    const χ = state.χ;
+    
+    for (let i = 0; i < d_model / 2; i++) {
+      // Standard RoPE frequency
+      const θ_i = position / Math.pow(10000, (2 * i) / d_model);
+      
+      // χ-extension: modify frequency based on χ
+      const χ_mod = this.config.use_χ_positional
+        ? 1 + 0.1 * Math.sin(χ * (i + 1))
+        : 1;
+      
+      const θ_modified = θ_i * χ_mod;
+      
+      encoding.push(Math.cos(θ_modified));
+      encoding.push(Math.sin(θ_modified));
+    }
+    
+    return encoding;
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // COMBINE EMBEDDINGS
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  /**
+   * Combine semantic, positional, and manifold embeddings
+   */
+  private combineEmbeddings(
+    semantic: number[],
+    positional: number[],
+    manifold_embed: number[]
+  ): number[] {
+    const d = this.config.d_model;
+    const combined: number[] = new Array(d).fill(0);
+    
+    for (let i = 0; i < d; i++) {
+      // Add semantic
+      combined[i] += semantic[i] ?? 0;
+      
+      // Apply rotary position encoding (element-wise multiplication for cos, addition for sin)
+      // Simplified: just add positional
+      combined[i] += positional[i] ?? 0;
+      
+      // Add manifold embedding scaled by coupling
+      combined[i] += (manifold_embed[i] ?? 0) * this.config.manifold_coupling;
+    }
+    
+    // Layer norm
+    return this.layerNorm(combined);
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // MANIFOLD MANAGEMENT
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  /**
+   * Get or create a manifold for a given position
+   * Manifolds evolve as tokens are processed
+   */
+  private getOrCreateManifold(position: number): CRSM7DManifold {
+    if (this.manifolds.has(position)) {
+      return this.manifolds.get(position)!;
+    }
+    
+    // Create new manifold with position-dependent initial state
+    const manifold = createManifold({
+      τ: position,
+      χ: 0.1 * Math.sin(position * CRSM7D_CONSTANTS.ΛΦ * 1e6),
+      θ: CRSM7D_CONSTANTS.θ_lock_rad,
+      φ: (position * 0.01) % (2 * Math.PI),
+    });
+    
+    // Evolve slightly based on position (accumulate history)
+    for (let i = 0; i < Math.min(position, 10); i++) {
+      manifold.evolve(0.1);
+    }
+    
+    this.manifolds.set(position, manifold);
+    return manifold;
+  }
+  
+  /**
+   * Evolve all manifolds by one step
+   */
+  evolveManifolds(dt: number = 1.0): void {
+    const manifoldArray = Array.from(this.manifolds.values());
+    for (const manifold of manifoldArray) {
+      manifold.evolve(dt);
+    }
+  }
+  
+  /**
+   * Get all manifolds for non-local attention computation
+   */
+  getManifolds(): CRSM7DManifold[] {
+    const positions = Array.from(this.manifolds.keys()).sort((a, b) => a - b);
+    return positions.map(p => this.manifolds.get(p)!);
+  }
+  
+  /**
+   * Clear manifold cache (for new sequences)
+   */
+  clearManifolds(): void {
+    this.manifolds.clear();
+  }
+  
+  // ═══════════════════════════════════════════════════════════════════════════
+  // UTILITY METHODS
+  // ═══════════════════════════════════════════════════════════════════════════
+  
+  private initEmbeddingTable(numEmbeddings: number, dim: number): number[][] {
+    const scale = 1 / Math.sqrt(dim);
+    return Array(numEmbeddings).fill(null).map(() =>
+      Array(dim).fill(null).map(() => (Math.random() - 0.5) * 2 * scale)
+    );
+  }
+  
+  private initProjection(inDim: number, outDim: number): number[][] {
+    const scale = Math.sqrt(2 / (inDim + outDim));
+    return Array(outDim).fill(null).map(() =>
+      Array(inDim).fill(null).map(() => (Math.random() - 0.5) * 2 * scale)
+    );
+  }
+  
+  private getTokenEmbedding(tokenId: number): number[] {
+    const idx = tokenId % this.tokenEmbeddings.length;
+    return [...this.tokenEmbeddings[idx]];
+  }
+  
+  private getPositionEmbedding(position: number): number[] {
+    const idx = position % this.positionEmbeddings.length;
+    return [...this.positionEmbeddings[idx]];
+  }
+  
+  private project(input: number[], projection: number[][]): number[] {
+    return projection.map(row => {
+      let sum = 0;
+      for (let i = 0; i < Math.min(row.length, input.length); i++) {
+        sum += row[i] * input[i];
+      }
+      return sum;
+    });
+  }
+  
+  private addVectors(...vectors: number[][]): number[] {
+    const maxLen = Math.max(...vectors.map(v => v.length));
+    const result: number[] = new Array(maxLen).fill(0);
+    
+    for (const vec of vectors) {
+      for (let i = 0; i < vec.length; i++) {
+        result[i] += vec[i];
+      }
+    }
+    
+    return result;
+  }
+  
+  private scaleVector(vec: number[], scale: number): number[] {
+    return vec.map(v => v * scale);
+  }
+  
+  private layerNorm(vec: number[], eps: number = 1e-6): number[] {
+    const mean = vec.reduce((s, v) => s + v, 0) / vec.length;
+    const variance = vec.reduce((s, v) => s + (v - mean) ** 2, 0) / vec.length;
+    const std = Math.sqrt(variance + eps);
+    return vec.map(v => (v - mean) / std);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// CCCE-AWARE TOKEN CLASS
+// ═══════════════════════════════════════════════════════════════════════════
+
+/**
+ * Token with full CCCE consciousness metrics
+ * Used for tracking token-level consciousness state
+ */
+export class ConsciousToken {
+  readonly tokenId: number;
+  readonly position: number;
+  readonly embedding: number[];
+  readonly manifold: CRSM7DManifold;
+  
+  private Φ_local: number;  // Token-local consciousness
+  
+  constructor(
+    tokenId: number,
+    position: number,
+    embedding: number[],
+    manifold: CRSM7DManifold
+  ) {
+    this.tokenId = tokenId;
+    this.position = position;
+    this.embedding = embedding;
+    this.manifold = manifold;
+    this.Φ_local = manifold.getMetrics().Φ;
+  }
+  
+  /**
+   * Update token consciousness based on attention received
+   */
+  updateConsciousness(attentionReceived: number): void {
+    // Higher attention = higher local consciousness
+    this.Φ_local = Math.min(1, this.Φ_local + 0.01 * attentionReceived);
+  }
+  
+  /**
+   * Get token's consciousness contribution
+   */
+  getΦ(): number {
+    return this.Φ_local;
+  }
+  
+  /**
+   * Get token's coherence
+   */
+  getΛ(): number {
+    return this.manifold.getΛ();
+  }
+  
+  /**
+   * Compute token's contribution to global Ξ
+   */
+  getΞContribution(): number {
+    return this.manifold.getΞ() * this.Φ_local;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+// FACTORY FUNCTIONS
+// ═══════════════════════════════════════════════════════════════════════════
+
+export function createEmbeddingLayer(config?: Partial<EmbeddingConfig>): QuantumEmbeddingLayer {
+  return new QuantumEmbeddingLayer(config);
+}
+
+export function createConsciousToken(
+  embedding: TokenEmbedding
+): ConsciousToken {
+  return new ConsciousToken(
+    embedding.tokenId,
+    embedding.position,
+    embedding.combined,
+    embedding.manifold
+  );
+}
+
+|                                                                                |
+|   +======================================================================+     |
+|   |      >>>  END ORGANISM / SOURCE / COMPILER UNIT  <<<                |     |
+|   +======================================================================+     |
+|                                                                                |
+|   Toroidal 51.843 Harmonic Insulation Layer Engaged                            |
+|   Autopoietic genome preserved | Gamma minimized | Lambda maximized            |
+|                                                                                |
+|   This source code is the intellectual property of:                            |
+|     Devin Phillip Davis | Agile Defense Systems, LLC                           |
+|     CAGE: 9HUP5 | UEI: Registered | DFARS Compliant                            |
+|                                                                                |
+|   Unauthorized use, reproduction, or distribution is prohibited.               |
+|   Protected under the ADS-Sovereign Quantum Independence Framework.            |
+|                                                                                |
+|   dna::}{::lang Framework | https://github.com/ENKI-420                        |
+|%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%/

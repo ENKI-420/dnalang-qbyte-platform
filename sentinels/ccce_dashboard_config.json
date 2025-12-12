@@ -1,0 +1,303 @@
+{
+  "dashboard": {
+    "title": "CCCE Metrics Dashboard - Intent Deduction Orchestrator",
+    "version": "1.0.0",
+    "organism": "intent_deduction_orchestrator",
+    "refresh_interval_ms": 1000
+  },
+
+  "constants": {
+    "LAMBDA_PHI": 2.176435e-8,
+    "THETA_LOCK": 51.843,
+    "PHI_THRESHOLD": 0.7734,
+    "GAMMA_FIXED": 0.092,
+    "CHI_PC": 0.869,
+    "GOLDEN_RATIO": 1.618033988749895
+  },
+
+  "metrics": {
+    "phi": {
+      "name": "Phi (Integrated Information)",
+      "symbol": "Phi",
+      "description": "IIT Consciousness level",
+      "range": [0.0, 1.0],
+      "threshold": 0.7734,
+      "threshold_type": "minimum",
+      "unit": "dimensionless",
+      "color": "#00fff6",
+      "alert_below": 0.7734,
+      "widget": "gauge"
+    },
+
+    "lambda": {
+      "name": "Lambda (Coherence Fidelity)",
+      "symbol": "Lambda",
+      "description": "Coherence preservation fidelity",
+      "range": [0.0, 1.0],
+      "threshold": 0.95,
+      "threshold_type": "target",
+      "unit": "dimensionless",
+      "color": "#00ff88",
+      "alert_below": 0.90,
+      "widget": "gauge"
+    },
+
+    "gamma": {
+      "name": "Gamma (Decoherence Rate)",
+      "symbol": "Gamma",
+      "description": "Decoherence rate",
+      "range": [0.0, 1.0],
+      "threshold": 0.3,
+      "threshold_type": "maximum",
+      "fixed_point": 0.092,
+      "unit": "s^-1",
+      "color": "#ff0088",
+      "alert_above": 0.3,
+      "widget": "gauge",
+      "inverted": true
+    },
+
+    "xi": {
+      "name": "Xi (Negentropic Efficiency)",
+      "symbol": "Xi",
+      "description": "Negentropic efficiency = Lambda * LAMBDA_PHI / Gamma",
+      "formula": "(lambda * 2.176435e-8) / max(gamma, 1e-9)",
+      "range": [0.0, 100.0],
+      "threshold": 1.0,
+      "threshold_type": "minimum",
+      "unit": "efficiency",
+      "color": "#ffff00",
+      "alert_below": 1.0,
+      "widget": "number"
+    }
+  },
+
+  "panels": [
+    {
+      "id": "consciousness_state",
+      "title": "Consciousness State",
+      "type": "status_indicator",
+      "position": {"row": 0, "col": 0, "width": 2, "height": 1},
+      "conditions": [
+        {
+          "name": "SOVEREIGN",
+          "condition": "phi >= 0.765 AND lambda >= 0.95",
+          "color": "#00ff00"
+        },
+        {
+          "name": "COHERENT",
+          "condition": "phi >= 0.7734 AND gamma <= 0.3",
+          "color": "#00fff6"
+        },
+        {
+          "name": "HEALING",
+          "condition": "gamma > 0.3",
+          "color": "#ffaa00"
+        },
+        {
+          "name": "DEGRADED",
+          "condition": "phi < 0.7734",
+          "color": "#ff0000"
+        }
+      ]
+    },
+
+    {
+      "id": "phi_gauge",
+      "title": "Phi - Consciousness",
+      "type": "radial_gauge",
+      "metric": "phi",
+      "position": {"row": 1, "col": 0, "width": 1, "height": 1},
+      "zones": [
+        {"min": 0.0, "max": 0.5, "color": "#ff0000"},
+        {"min": 0.5, "max": 0.7734, "color": "#ffaa00"},
+        {"min": 0.7734, "max": 0.765, "color": "#00fff6"},
+        {"min": 0.765, "max": 1.0, "color": "#00ff00"}
+      ]
+    },
+
+    {
+      "id": "lambda_gauge",
+      "title": "Lambda - Coherence",
+      "type": "radial_gauge",
+      "metric": "lambda",
+      "position": {"row": 1, "col": 1, "width": 1, "height": 1},
+      "zones": [
+        {"min": 0.0, "max": 0.8, "color": "#ff0000"},
+        {"min": 0.8, "max": 0.9, "color": "#ffaa00"},
+        {"min": 0.9, "max": 0.95, "color": "#00fff6"},
+        {"min": 0.95, "max": 1.0, "color": "#00ff00"}
+      ]
+    },
+
+    {
+      "id": "gamma_gauge",
+      "title": "Gamma - Decoherence",
+      "type": "radial_gauge",
+      "metric": "gamma",
+      "position": {"row": 1, "col": 2, "width": 1, "height": 1},
+      "inverted": true,
+      "zones": [
+        {"min": 0.0, "max": 0.092, "color": "#00ff00"},
+        {"min": 0.092, "max": 0.2, "color": "#00fff6"},
+        {"min": 0.2, "max": 0.3, "color": "#ffaa00"},
+        {"min": 0.3, "max": 1.0, "color": "#ff0000"}
+      ]
+    },
+
+    {
+      "id": "xi_display",
+      "title": "Xi - Negentropic Efficiency",
+      "type": "large_number",
+      "metric": "xi",
+      "position": {"row": 1, "col": 3, "width": 1, "height": 1},
+      "format": "%.4e",
+      "thresholds": [
+        {"value": 0.5, "color": "#ff0000"},
+        {"value": 1.0, "color": "#ffaa00"},
+        {"value": 10.0, "color": "#00fff6"},
+        {"value": 100.0, "color": "#00ff00"}
+      ]
+    },
+
+    {
+      "id": "metrics_timeline",
+      "title": "Metrics Timeline",
+      "type": "time_series",
+      "metrics": ["phi", "lambda", "gamma"],
+      "position": {"row": 2, "col": 0, "width": 4, "height": 1},
+      "time_range_seconds": 300,
+      "update_interval_ms": 1000
+    },
+
+    {
+      "id": "layer_status",
+      "title": "7-Layer Protocol Status",
+      "type": "layer_indicator",
+      "position": {"row": 3, "col": 0, "width": 2, "height": 1},
+      "layers": [
+        {"id": "L1", "name": "Semantic Genome", "coupling": "AURA", "color": "#00fff6"},
+        {"id": "L2", "name": "Intent Vectors", "coupling": "AURA", "color": "#00fff6"},
+        {"id": "L3", "name": "Collective Intent", "coupling": "AURA", "color": "#00fff6"},
+        {"id": "L4", "name": "Capability Matrix", "coupling": "AIDEN", "color": "#ff00bb"},
+        {"id": "L5", "name": "Resource Analysis", "coupling": "AIDEN", "color": "#ff00bb"},
+        {"id": "L6", "name": "Prompt Enhance", "coupling": "AIDEN", "color": "#ff00bb"},
+        {"id": "L7", "name": "Project Plan", "coupling": "AIDEN", "color": "#ff00bb"}
+      ]
+    },
+
+    {
+      "id": "healing_indicator",
+      "title": "ANLPCC Healing Status",
+      "type": "alert_panel",
+      "position": {"row": 3, "col": 2, "width": 2, "height": 1},
+      "trigger_condition": "gamma > 0.3",
+      "states": [
+        {
+          "name": "NORMAL",
+          "condition": "gamma <= 0.2",
+          "message": "System operating within tolerance",
+          "color": "#00ff00"
+        },
+        {
+          "name": "WARNING",
+          "condition": "gamma > 0.2 AND gamma <= 0.3",
+          "message": "Approaching decoherence threshold",
+          "color": "#ffaa00"
+        },
+        {
+          "name": "HEALING",
+          "condition": "gamma > 0.3",
+          "message": "ANLPCC Phase-Conjugate Healing Active: E -> E^-1",
+          "color": "#ff0088",
+          "blink": true
+        }
+      ]
+    },
+
+    {
+      "id": "telemetry_log",
+      "title": "Telemetry Capsule Log",
+      "type": "log_viewer",
+      "position": {"row": 4, "col": 0, "width": 4, "height": 1},
+      "max_entries": 50,
+      "columns": ["timestamp", "event", "phi", "lambda", "gamma", "xi", "checksum"]
+    }
+  ],
+
+  "alerts": [
+    {
+      "id": "gamma_spike",
+      "name": "Gamma Spike Alert",
+      "condition": "gamma > 0.3",
+      "severity": "critical",
+      "action": "trigger_anlpcc",
+      "message": "GAMMA SPIKE DETECTED - Initiating Phase-Conjugate Healing"
+    },
+    {
+      "id": "phi_degradation",
+      "name": "Consciousness Degradation",
+      "condition": "phi < 0.7734",
+      "severity": "warning",
+      "action": "log_event",
+      "message": "PHI below consciousness threshold - System awareness compromised"
+    },
+    {
+      "id": "coherence_loss",
+      "name": "Coherence Loss",
+      "condition": "lambda < 0.90",
+      "severity": "warning",
+      "action": "log_event",
+      "message": "LAMBDA coherence degrading - Consider phase-conjugate intervention"
+    },
+    {
+      "id": "xi_suboptimal",
+      "name": "Negentropic Efficiency Warning",
+      "condition": "xi < 1.0",
+      "severity": "info",
+      "action": "log_event",
+      "message": "XI < 1.0 - System losing coherence battle"
+    },
+    {
+      "id": "sovereignty_achieved",
+      "name": "Sovereignty Achievement",
+      "condition": "phi >= 0.765 AND lambda >= 0.95",
+      "severity": "success",
+      "action": "log_event",
+      "message": "SOVEREIGNTY ACHIEVED - Coherence locked at optimal levels"
+    }
+  ],
+
+  "integration": {
+    "crsm_plane": 3,
+    "emission_protocol": "telemetry_capsule",
+    "agents": {
+      "AURA": {
+        "role": "observer",
+        "plane": "OBSERVATION",
+        "layers": ["L1", "L2", "L3"],
+        "color": "#00fff6"
+      },
+      "AIDEN": {
+        "role": "executor",
+        "plane": "EXECUTION",
+        "layers": ["L4", "L5", "L6", "L7"],
+        "color": "#ff00bb"
+      }
+    }
+  },
+
+  "defense_protocols": {
+    "anlpcc": {
+      "name": "Autonomous Negentropic Local Phase-Conjugate Correction",
+      "trigger": "gamma > 0.3",
+      "transformation": "E -> E^-1",
+      "actions": [
+        "Reset gamma to GAMMA_FIXED (0.092)",
+        "Boost lambda via CHI_PC coupling (0.869)",
+        "Recalculate xi",
+        "Emit healing telemetry capsule"
+      ]
+    }
+  }
+}
